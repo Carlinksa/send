@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ارسل للسيارة</title>
+<meta name="theme-color" content="#121416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ارسل للسيارة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121416;--card:#1a1c20;--line:rgba(255,255,255,.10);--ink:#f2f3f4;--dim:#a9afb6;--acc:#F0613D;--ok:#3fb37f;--bad:#ff6b5a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px)}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:700}
+.sub{color:var(--dim);margin:0 0 22px;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:96px;resize:vertical;background:#0e1012;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px/1.5 inherit;direction:ltr;text-align:left}
+textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font:600 17px/1 inherit;border-radius:14px;min-height:52px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:#23262b;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;width:100%;margin-top:16px;min-height:58px;font-size:19px}
+button:disabled{opacity:.55;cursor:default}
+.grow{flex:1 1 140px}
+#msg{margin-top:16px;border-radius:14px;padding:14px 16px;display:none;font-weight:500}
+#msg.ok{display:block;background:rgba(63,179,127,.14);color:#9be3c0}
+#msg.bad{display:block;background:rgba(255,107,90,.13);color:#ffb3a8}
+#msg.info{display:block;background:rgba(255,255,255,.06);color:var(--dim)}
+.how{margin-top:26px;color:var(--dim);font-size:15px}
+.how ol{margin:8px 0 0;padding-inline-start:22px}
+.how li{margin-bottom:6px}
+.car{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px;margin-top:20px}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}
+#nolink{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>ارسل للسيارة</h1>
+<p class="sub">الصق رابط اللوكيشن من قوقل ماب او واتساب، ويطلع على شاشة سيارتك.</p>
+
+<section id="nolink" class="card">
+<p style="margin:0">الصفحة هذي مربوطة بسيارتك. افتحها من الكود اللي في الواجهة: <b>وجهاتي ← من جوالك</b>، وصوره بكاميرا الجوال.</p>
+</section>
+
+<section id="form" class="card">
+<label for="link">رابط الموقع</label>
+<textarea id="link" placeholder="https://maps.app.goo.gl/..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="row">
+<button type="button" id="paste" class="grow">لصق</button>
+<button type="button" id="here" class="grow">موقعي الحالي</button>
+</div>
+<button type="button" id="send" class="main">ارسل للسيارة</button>
+<div id="msg" role="status" aria-live="polite"></div>
+</section>
+
+<div class="car" id="car"><span class="dot"></span><span id="carTxt"></span></div>
+
+<div class="how">
+<b>الطريقة</b>
+<ol>
+<li>في قوقل ماب افتح المكان، واضغط <b>مشاركة</b> ثم <b>نسخ</b>.</li>
+<li>ارجع هنا واضغط <b>لصق</b> ثم <b>ارسل للسيارة</b>.</li>
+<li>على الشاشة تطلع بطاقة فيها اسم المكان، اضغط <b>ابدا المسار</b>.</li>
+</ol>
+<p>عشان ترجع لها بسرعة: من سفاري اضغط مشاركة واختر <b>اضافة للشاشة</b>، وتصير عندك مثل التطبيق.</p>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// The car's key comes in the address after # (never sent to any server), then is kept on this phone.
+let key=(location.hash||'').replace(/^#/,'').trim();
+if(/^[A-Za-z0-9_-]{16,64}$/.test(key)){store.set('carKey',key)}else{key=store.get('carKey')||''}
+const ready=/^[A-Za-z0-9_-]{16,64}$/.test(key);
+if(!ready){$('form').style.display='none';$('nolink').style.display='block';$('car').style.display='none'}
+else{$('carTxt').textContent='مربوطة بسيارتك ('+key.slice(-4)+')'; if(location.hash) history.replaceState(null,'',location.pathname+'#'+key)}
+const say=(t,c)=>{const m=$('msg');m.textContent=t;m.className=c};
+const looksLike=t=>/(goo\.gl|google\.[a-z.]+\/maps|maps\.google|maps\.apple|wa\.me|whatsapp|geo:|-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,})/i.test(t);
+const pick=t=>{const m=t.match(/https?:\/\/\S+/);return m?m[0]:t.trim()};
+$('paste').addEventListener('click',async()=>{
+  try{const t=await navigator.clipboard.readText();if(t){$('link').value=pick(t);say('','')}else say('الحافظة فاضية، انسخ الرابط من قوقل ماب اول','info')}
+  catch(e){$('link').focus();say('اضغط مطولا في المربع واختر لصق','info')}
+});
+$('here').addEventListener('click',()=>{
+  if(!navigator.geolocation){say('الجوال ما يسمح بالموقع هنا','bad');return}
+  say('جاري تحديد موقعك...','info');
+  navigator.geolocation.getCurrentPosition(p=>{
+    $('link').value='geo:'+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);say('تم، اضغط ارسل للسيارة','info')
+  },()=>say('ما قدرنا نحدد موقعك، تاكد ان الموقع مسموح لسفاري','bad'),{enableHighAccuracy:true,timeout:15000});
+});
+$('send').addEventListener('click',async()=>{
+  const t=pick($('link').value||'');
+  if(!t){say('الصق رابط الموقع اول','bad');return}
+  if(t.length>1500){say('الرابط طويل جدا','bad');return}
+  if(!looksLike(t)){say('هذا ما يبين انه رابط موقع. انسخه من قوقل ماب (مشاركة ثم نسخ)','bad');return}
+  const b=$('send');b.disabled=true;say('جاري الارسال...','info');
+  try{
+    const r=await fetch('https://ntfy.sh/clk-'+key,{method:'POST',body:t,headers:{'Title':'carlink','Cache':'yes'}});
+    if(!r.ok)throw new Error(r.status);
+    say('انرسل، يطلع على الشاشة خلال ثواني، واذا السيارة طافية يطلع اول ما تشغلها','ok');
+    $('link').value='';
+  }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية','bad')}
+  finally{b.disabled=false}
+});
+}
+</script>
+</body>
+</html>
