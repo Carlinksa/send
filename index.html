@@ -106,11 +106,15 @@ $('send').addEventListener('click',async()=>{
   if(!looksLike(t)){say('هذا ما يبين انه رابط موقع. انسخه من قوقل ماب (مشاركة ثم نسخ)','bad');return}
   const b=$('send');b.disabled=true;say('جاري الارسال...','info');
   try{
-    const r=await fetch('https://ntfy.sh/clk-'+key,{method:'POST',body:t,headers:{'Title':'carlink','Cache':'yes'}});
-    if(!r.ok)throw new Error(r.status);
+    // a plain POST with no extra headers: no CORS preflight (iPhone Safari is strict about those)
+    const url='https://ntfy.sh/clk-'+key;
+    let r=null;
+    try{r=await fetch(url,{method:'POST',body:t})}
+    catch(e){r=await fetch(url,{method:'POST',body:t,mode:'no-cors'})}
+    if(r&&r.type!=='opaque'&&!r.ok)throw new Error('HTTP '+r.status);
     say('انرسل، يطلع على الشاشة خلال ثواني، واذا السيارة طافية يطلع اول ما تشغلها','ok');
     $('link').value='';
-  }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية','bad')}
+  }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية ('+(e&&e.message?e.message:'شبكة')+')','bad')}
   finally{b.disabled=false}
 });
 }
