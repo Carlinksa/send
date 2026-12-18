@@ -11,111 +11,296 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#121416;--card:#1a1c20;--line:rgba(255,255,255,.10);--ink:#f2f3f4;--dim:#a9afb6;--acc:#F0613D;--ok:#3fb37f;--bad:#ff6b5a}
+:root{--bg:#121416;--card:#1b1d21;--line:rgba(255,255,255,.10);--ink:#f2f3f4;--dim:#a9afb6;--acc:#F0613D;--ok:#3fb37f;--bad:#ff6b5a}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px)}
-h1{font-size:30px;line-height:1.15;margin:0 0 6px;font-weight:700}
-.sub{color:var(--dim);margin:0 0 22px;font-size:16px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) 20px calc(env(safe-area-inset-bottom) + 30px)}
+section{display:none}
+section.on{display:block}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:700}
+h2{font-size:26px;line-height:1.3;margin:0 0 8px;font-weight:700}
+.sub{color:var(--dim);margin:0 0 22px;font-size:17px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-label{display:block;font-weight:600;margin-bottom:8px}
-textarea{width:100%;min-height:96px;resize:vertical;background:#0e1012;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:16px/1.5 inherit;direction:ltr;text-align:left}
-textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-button{font:600 17px/1 inherit;border-radius:14px;min-height:52px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:#23262b;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button.main{background:var(--acc);border-color:var(--acc);color:#fff;width:100%;margin-top:16px;min-height:58px;font-size:19px}
+button,.btn{font-family:inherit;font-weight:600;font-size:19px;line-height:1.2;border-radius:16px;min-height:58px;padding:0 18px;cursor:pointer;border:1px solid var(--line);background:#24272c;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;min-height:68px;font-size:22px}
+button.link{background:none;border:0;min-height:48px;color:var(--dim);font-weight:500;font-size:17px}
 button:disabled{opacity:.55;cursor:default}
-.grow{flex:1 1 140px}
-#msg{margin-top:16px;border-radius:14px;padding:14px 16px;display:none;font-weight:500}
-#msg.ok{display:block;background:rgba(63,179,127,.14);color:#9be3c0}
+button:focus-visible,textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#121416;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.st{flex:1;font-size:18px;line-height:1.45}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.st small{display:block;color:var(--dim);font-size:15px}
+.ic{flex:none;width:58px;height:46px;display:flex;align-items:center;justify-content:center}
+.big-ok{width:96px;height:96px;border-radius:50%;background:rgba(63,179,127,.16);display:flex;align-items:center;justify-content:center;margin:26px auto 18px}
+.center{text-align:center}
+.gap{height:16px}
+textarea,input{width:100%;background:#0e1012;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:inherit;font-size:18px;line-height:1.5}
+textarea{min-height:96px;resize:vertical;direction:ltr;text-align:left}
+label{display:block;font-weight:600;margin-bottom:8px}
+#msg{margin-top:14px;border-radius:14px;padding:14px 16px;display:none;font-weight:500}
 #msg.bad{display:block;background:rgba(255,107,90,.13);color:#ffb3a8}
 #msg.info{display:block;background:rgba(255,255,255,.06);color:var(--dim)}
-.how{margin-top:26px;color:var(--dim);font-size:15px}
-.how ol{margin:8px 0 0;padding-inline-start:22px}
-.how li{margin-bottom:6px}
-.car{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:14px;margin-top:20px}
+.hint{color:var(--dim);font-size:15px;margin:10px 4px 0;text-align:center}
+.point{display:flex;gap:10px;align-items:center;color:#ffd2c5;font-weight:600;margin:6px 2px 10px}
+.car{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:14px;margin-top:22px}
 .dot{width:8px;height:8px;border-radius:4px;background:var(--ok);flex:none}
-#nolink{display:none}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--ink);font-weight:600;padding:8px 2px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--dim);font-weight:400}
+.how{margin-bottom:18px}
+.how h3{font-size:16px;color:var(--dim);margin:0 0 10px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+
+<!-- Opened without being linked to a car -->
+<section id="s-nolink">
 <h1>ارسل للسيارة</h1>
-<p class="sub">الصق رابط اللوكيشن من قوقل ماب او واتساب، ويطلع على شاشة سيارتك.</p>
-
-<section id="nolink" class="card">
-<p style="margin:0">الصفحة هذي مربوطة بسيارتك. افتحها من الكود اللي في الواجهة: <b>وجهاتي ← من جوالك</b>، وصوره بكاميرا الجوال.</p>
+<p class="sub" id="nolinkSub">الصفحة هذي مو مربوطة بسيارتك. اربطها مرة وحدة بس:</p>
+<ol class="steps" id="nolinkSteps"></ol>
 </section>
 
-<section id="form" class="card">
-<label for="link">رابط الموقع</label>
-<textarea id="link" placeholder="https://maps.app.goo.gl/..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-<div class="row">
-<button type="button" id="paste" class="grow">لصق</button>
-<button type="button" id="here" class="grow">موقعي الحالي</button>
+<!-- Just linked -->
+<section id="s-paired">
+<div class="big-ok"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#3fb37f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+<h1 class="center">تم ربط جوالك بسيارتك</h1>
+<p class="sub center">باقي خطوة وحدة عشان تلقى الصفحة بسرعة كل مرة</p>
+<button class="main" type="button" data-go="s-home">التالي</button>
+</section>
+
+<!-- Put the page on the home screen -->
+<section id="s-home">
+<h2>حط «ارسل للسيارة» في شاشة جوالك</h2>
+<p class="sub">تطلع لك ايقونة مثل التطبيقات، تفتحها كل ما بغيت ترسل مكان.</p>
+<div id="installBox" style="display:none">
+<button class="main" type="button" id="install">حطها في جوالي</button>
+<p class="hint">يطلع لك طلب من الجوال، اضغط «تثبيت»</p>
+<div class="gap"></div>
 </div>
-<button type="button" id="send" class="main">ارسل للسيارة</button>
-<div id="msg" role="status" aria-live="polite"></div>
+<ol class="steps" id="homeSteps"></ol>
+<div class="gap"></div>
+<button class="main" type="button" id="homeDone">سويتها</button>
+<button class="link" type="button" data-go="s-send">بعدين</button>
 </section>
 
-<div class="car" id="car"><span class="dot"></span><span id="carTxt"></span></div>
-
+<!-- Send -->
+<section id="s-send">
+<h1>ارسل للسيارة</h1>
 <div class="how">
-<b>الطريقة</b>
-<ol>
-<li>في قوقل ماب افتح المكان، واضغط <b>مشاركة</b> ثم <b>نسخ</b>.</li>
-<li>ارجع هنا واضغط <b>لصق</b> ثم <b>ارسل للسيارة</b>.</li>
-<li>على الشاشة تطلع بطاقة فيها اسم المكان، اضغط <b>ابدا المسار</b>.</li>
-</ol>
-<p>عشان ترجع لها بسرعة: من سفاري اضغط مشاركة واختر <b>اضافة للشاشة</b>، وتصير عندك مثل التطبيق.</p>
+<h3>قبل: انسخ المكان من قوقل ماب</h3>
+<ol class="steps" id="copySteps"></ol>
 </div>
+<button class="main" type="button" id="pasteSend">الصق وارسل</button>
+<p class="hint">اذا طلع لك زر صغير مكتوب «لصق» او <span class="en" style="font-weight:500">Paste</span> اضغط عليه</p>
+<div id="manual" style="display:none;margin-top:16px" class="card">
+<div class="point"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd2c5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>اضغط مطولا هنا واختر «لصق»</div>
+<textarea id="link" placeholder="https://maps.app.goo.gl/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="رابط الموقع"></textarea>
+<div class="gap"></div>
+<button class="main" type="button" id="send">ارسل للسيارة</button>
+</div>
+<details id="nameBox">
+<summary>تبي تسميه؟ <span>(مثل: المزرعة)</span></summary>
+<input id="name" maxlength="40" placeholder="اسم المكان" aria-label="اسم المكان">
+</details>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="gap"></div>
+<button type="button" id="here">او ارسل موقعي الحالي</button>
+<div class="car" id="car"><span class="dot"></span><span id="carTxt"></span></div>
+<button class="link" type="button" data-go="s-home" id="homeAgain">حط الصفحة في شاشة جوالك</button>
+</section>
+
+<!-- A place shared straight from Google Maps (Android) -->
+<section id="s-share">
+<h1>ارسل هذا المكان للسيارة؟</h1>
+<div class="card"><div id="shareName" style="font-size:22px;font-weight:700"></div><div id="shareLink" style="color:var(--dim);font-size:14px;direction:ltr;text-align:left;margin-top:6px;word-break:break-all"></div></div>
+<div class="gap"></div>
+<label for="shareN">الاسم اللي يطلع في السيارة</label>
+<input id="shareN" maxlength="40">
+<div class="gap"></div>
+<button class="main" type="button" id="shareSend">ارسل للسيارة</button>
+<button class="link" type="button" data-go="s-send">لا</button>
+</section>
+
+<!-- Sent -->
+<section id="s-done">
+<div class="big-ok"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#3fb37f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+<h1 class="center">وصل لسيارتك</h1>
+<p class="sub center">يطلع على الشاشة خلال ثواني، اضغط فيها «ابدا المسار».<br>واذا السيارة طافية يطلع اول ما تشغلها.</p>
+<button class="main" type="button" data-go="s-send">ارسل مكان ثاني</button>
+</section>
+
 </main>
 <script>
 {
 const $=id=>document.getElementById(id);
 const DB='https://carlink-send-default-rtdb.europe-west1.firebasedatabase.app';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-// The car's key comes in the address after # (never sent to any server), then is kept on this phone.
+const ua=navigator.userAgent;
+const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const iosVer=(()=>{const m=ua.match(/Version\/(\d+)/)||ua.match(/OS (\d+)_/);return m?+m[1]:0})();
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+
+// ---- icons drawn like the phone's own buttons
+const I={
+ menu:'<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="1" y="1" width="54" height="38" rx="19" fill="#5b5f66"/><path d="M17 13h22M17 20h22M20 27h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+ share:'<svg width="40" height="44" viewBox="0 0 24 26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2"/><path d="M12 15V2M8 6l4-4 4 4"/></svg>',
+ more:'<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#5b5f66"/><path d="M15 19l8 8 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ plus:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+ add:'<svg width="58" height="34" viewBox="0 0 58 34" aria-hidden="true"><rect width="58" height="34" rx="17" fill="#0A84FF"/><text x="29" y="22" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="15" font-weight="600" fill="#fff">Add</text></svg>',
+ dots:'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3a3d43"/><circle cx="20" cy="11" r="2.6" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/><circle cx="20" cy="29" r="2.6" fill="#fff"/></svg>',
+ phoneHome:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>',
+ install:'<svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><rect width="66" height="34" rx="17" fill="#8ab4f8"/><text x="33" y="22" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#0b1a33">تثبيت</text></svg>',
+ gshareIos:'<svg width="40" height="44" viewBox="0 0 24 26" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-2"/><path d="M12 15V2M8 6l4-4 4 4"/></svg>',
+ gshareAnd:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8ab4f8" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.5M8.3 13.2l7.4 4.5"/></svg>',
+ copy:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+ pin:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8ab4f8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ car:'<svg width="44" height="40" viewBox="0 0 24 24" fill="none" stroke="#F0613D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="13" rx="2.5"/><path d="M9 22h6M12 18v4"/></svg>',
+ qr:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F0613D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 18v3"/></svg>',
+ trash:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ff8a7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+const steps=(el,list)=>{$(el).innerHTML=list.map((s,i)=>'<li><span class="n">'+(i+1)+'</span><span class="st">'+s[0]+(s[1]?'<small>'+s[1]+'</small>':'')+'</span><span class="ic">'+(s[2]||'')+'</span></li>').join('')};
+
+// ---- which steps this phone needs
+if(ios){
+  steps('homeSteps',iosVer>=26?[
+    ['اضغط زر الثلاث خطوط','تحت يمين، جنب رابط الصفحة',I.menu],
+    ['اختر <span class="en">Share</span>','او «مشاركة»',I.share],
+    ['اضغط <span class="en">View More</span>','او «عرض المزيد»',I.more],
+    ['اختر <span class="en">Add to Home Screen</span>','او «اضافة الى الشاشة الرئيسية»',I.plus],
+    ['اضغط <span class="en">Add</span> فوق','او «اضافة»، وتطلع الايقونة في شاشة جوالك',I.add]
+  ]:[
+    ['اضغط زر المشاركة تحت','المربع اللي فيه سهم لفوق',I.share],
+    ['انزل واختر <span class="en">Add to Home Screen</span>','او «اضافة الى الشاشة الرئيسية»',I.plus],
+    ['اضغط <span class="en">Add</span> فوق','او «اضافة»، وتطلع الايقونة في شاشة جوالك',I.add]
+  ]);
+}else if(/SamsungBrowser/.test(ua)){
+  steps('homeSteps',[
+    ['اضغط زر الثلاث خطوط تحت','تحت يمين الشاشة',I.menu],
+    ['اختر «اضافة صفحة الى»','او «Add page to»',I.plus],
+    ['اختر «الشاشة الرئيسية»','او «Home screen»، ثم «اضافة»',I.phoneHome]
+  ]);
+}else{
+  steps('homeSteps',[
+    ['اضغط الثلاث نقاط فوق','في كروم، فوق يمين الشاشة',I.dots],
+    ['اختر «اضافة الى الشاشة الرئيسية»','او «تثبيت التطبيق»',I.phoneHome],
+    ['اضغط «تثبيت» او «اضافة»','وتطلع الايقونة في شاشة جوالك',I.install]
+  ]);
+}
+steps('copySteps',[
+  ['افتح المكان في قوقل ماب','',I.pin],
+  ['اضغط «مشاركة»','',ios?I.gshareIos:I.gshareAnd],
+  ['اضغط «نسخ»','وارجع هنا',I.copy]
+]);
+if(!ios) $('copySteps').insertAdjacentHTML('afterend','<p class="hint" style="text-align:right;margin-top:8px">اسرع: من «مشاركة» في قوقل ماب اختر «ارسل للسيارة» على طول، اذا حطيتها في جوالك</p>');
+
+// ---- the car's key: after # in the address (never sent to a server), then kept on this phone
+const q=new URLSearchParams(location.search);
 let key=(location.hash||'').replace(/^#/,'').trim();
-if(/^[A-Za-z0-9_-]{16,64}$/.test(key)){store.set('carKey',key)}else{key=store.get('carKey')||''}
+if(!/^[A-Za-z0-9_-]{16,64}$/.test(key))key=(q.get('k')||'').trim();
+const fromQr=/^[A-Za-z0-9_-]{16,64}$/.test(key);
+if(fromQr){store.set('carKey',key)}else{key=store.get('carKey')||''}
 const ready=/^[A-Za-z0-9_-]{16,64}$/.test(key);
-if(!ready){$('form').style.display='none';$('nolink').style.display='block';$('car').style.display='none'}
-else{$('carTxt').textContent='مربوطة بسيارتك ('+key.slice(-4)+')'; if(location.hash) history.replaceState(null,'',location.pathname+'#'+key)}
-const say=(t,c)=>{const m=$('msg');m.textContent=t;m.className=c};
-const looksLike=t=>/(goo\.gl|google\.[a-z.]+\/maps|maps\.google|maps\.apple|wa\.me|whatsapp|geo:|-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,})/i.test(t);
-const pick=t=>{const m=t.match(/https?:\/\/\S+/);return m?m[0]:t.trim()};
-$('paste').addEventListener('click',async()=>{
-  try{const t=await navigator.clipboard.readText();if(t){$('link').value=pick(t);say('','')}else say('الحافظة فاضية، انسخ الرابط من قوقل ماب اول','info')}
-  catch(e){$('link').focus();say('اضغط مطولا في المربع واختر لصق','info')}
+if(ready){
+  $('carTxt').textContent='مربوطة بسيارتك ('+key.slice(-4)+')';
+  // iPhone keeps the icon apart from Safari: the icon saves this address, so the car goes in it twice
+  if(ios){const m=$('mf');if(m)m.remove();history.replaceState(null,'',location.pathname+'?k='+key+'#'+key)}
+  else history.replaceState(null,'',location.pathname+location.search+'#'+key);
+}
+
+const show=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0);say('','')};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('homeDone').addEventListener('click',()=>{store.set('homeDone','1');show('s-send')});
+if(standalone) $('homeAgain').style.display='none';
+
+// Android: Chrome's own "install" prompt, one tap
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').style.display='block'});
+$('install').addEventListener('click',async()=>{
+  if(!deferred)return;deferred.prompt();
+  try{const r=await deferred.userChoice;if(r.outcome==='accepted'){store.set('homeDone','1');show('s-send')}}catch(e){}
+  deferred=null;$('installBox').style.display='none';
 });
+addEventListener('appinstalled',()=>store.set('homeDone','1'));
+if('serviceWorker' in navigator && !ios){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+// ---- first screen
+const shared=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');
+if(!ready){
+  if(standalone){
+    $('nolinkSub').textContent='الايقونة هذي مو مربوطة بسيارتك. سوها كذا مرة وحدة:';
+    steps('nolinkSteps',[
+      ['احذف الايقونة هذي من شاشة جوالك','اضغط عليها مطولا واختر حذف',I.trash],
+      ['في شاشة السيارة اضغط «ارسل من جوالك»','تحت الخريطة',I.car],
+      ['صور الكود بكاميرا جوالك','وكمل الخطوات اللي تطلع لك',I.qr]
+    ]);
+  }else{
+    steps('nolinkSteps',[
+      ['في شاشة السيارة اضغط «ارسل من جوالك»','تحت الخريطة',I.car],
+      ['صور الكود اللي يطلع بكاميرا جوالك','وكمل الخطوات اللي تطلع لك',I.qr]
+    ]);
+  }
+  show('s-nolink');
+}else if(shared){
+  const first=(q.get('title')||(q.get('text')||'').split('\n')[0]||'').replace(/https?:\/\/\S+/g,'').trim();
+  $('shareName').textContent=first||'مكان من قوقل ماب';
+  $('shareLink').textContent=pick(shared);
+  $('shareN').value=first.slice(0,40);
+  show('s-share');
+}else if(fromQr&&!standalone&&!store.get('homeDone')){
+  show('s-paired');
+}else show('s-send');
+
+function say(t,c){const m=$('msg');m.textContent=t;m.className=c}
+function pick(t){const m=t.match(/https?:\/\/\S+/);return m?m[0]:t.trim()}
+function looksLike(t){return /(goo\.gl|share\.google|google\.[a-z.]+\/maps|maps\.google|maps\.apple|apple\.com\/maps|wa\.me|whatsapp|geo:|-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,})/i.test(t)}
+
+async function send(t,name){
+  t=pick(t||'');
+  if(!t){say('الصق رابط الموقع اول','bad');return false}
+  if(t.length>1500){say('الرابط طويل جدا','bad');return false}
+  if(!looksLike(t)){say('هذا مو رابط موقع. انسخه من قوقل ماب: «مشاركة» ثم «نسخ»','bad');return false}
+  say('جاري الارسال...','info');
+  try{
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    const body={t:t,id:id,at:{'.sv':'timestamp'}};
+    name=(name||'').trim().slice(0,40);if(name)body.n=name;
+    // Firebase (Google's servers): this car's own slot, /m/<key>; the car reads it, opens the place and clears it
+    const r=await fetch(DB+'/m/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    $('link').value='';$('name').value='';$('nameBox').open=false;$('manual').style.display='none';
+    show('s-done');return true;
+  }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية','bad');return false}
+}
+function manual(){$('manual').style.display='block';$('link').focus()}
+
+$('pasteSend').addEventListener('click',async()=>{
+  const b=$('pasteSend');b.disabled=true;
+  try{
+    if(!navigator.clipboard||!navigator.clipboard.readText)throw 0;
+    const t=await navigator.clipboard.readText();
+    if(!t||!t.trim()){say('ما فيه شي منسوخ. انسخ المكان من قوقل ماب اول','bad')}
+    else await send(t,$('name').value);
+  }catch(e){manual()}
+  finally{b.disabled=false}
+});
+$('link').addEventListener('paste',()=>setTimeout(()=>{$('link').value=pick($('link').value);say('','')},0));
+$('send').addEventListener('click',async()=>{const b=$('send');b.disabled=true;await send($('link').value,$('name').value);b.disabled=false});
+$('shareSend').addEventListener('click',async()=>{const b=$('shareSend');b.disabled=true;if(await send(shared,$('shareN').value))history.replaceState(null,'',location.pathname+'#'+key);b.disabled=false});
 $('here').addEventListener('click',()=>{
   if(!navigator.geolocation){say('الجوال ما يسمح بالموقع هنا','bad');return}
   say('جاري تحديد موقعك...','info');
   navigator.geolocation.getCurrentPosition(p=>{
-    $('link').value='geo:'+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);say('تم، اضغط ارسل للسيارة','info')
-  },()=>say('ما قدرنا نحدد موقعك، تاكد ان الموقع مسموح لسفاري','bad'),{enableHighAccuracy:true,timeout:15000});
-});
-$('send').addEventListener('click',async()=>{
-  const t=pick($('link').value||'');
-  if(!t){say('الصق رابط الموقع اول','bad');return}
-  if(t.length>1500){say('الرابط طويل جدا','bad');return}
-  if(!looksLike(t)){say('هذا ما يبين انه رابط موقع. انسخه من قوقل ماب (مشاركة ثم نسخ)','bad');return}
-  const b=$('send');b.disabled=true;say('جاري الارسال...','info');
-  try{
-    // Firebase (Google's servers): this car's own slot, /m/<key>; the car reads it, opens the place and clears it
-    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-    const r=await fetch(DB+'/m/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({t:t,id:id,at:{'.sv':'timestamp'}})});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    say('انرسل، يطلع على الشاشة خلال ثواني، واذا السيارة طافية يطلع اول ما تشغلها','ok');
-    $('link').value='';
-  }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية ('+(e&&e.message?e.message:'شبكة')+')','bad')}
-  finally{b.disabled=false}
+    send('geo:'+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6),$('name').value)
+  },()=>say('ما قدرنا نحدد موقعك. اسمح للموقع من اعدادات الجوال وجرب مرة ثانية','bad'),{enableHighAccuracy:true,timeout:15000});
 });
 }
 </script>
