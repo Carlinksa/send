@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest" id="mf">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -212,7 +211,9 @@ const ready=/^[A-Za-z0-9_-]{16,64}$/.test(key);
 if(ready){
   $('carTxt').textContent='مربوطة بسيارتك ('+key.slice(-4)+')';
   // iPhone keeps the icon apart from Safari: the icon saves this address, so the car goes in it twice
-  if(ios){const m=$('mf');if(m)m.remove();history.replaceState(null,'',location.pathname+'?k='+key+'#'+key)}
+  // iPhone saves the icon with this very address (no manifest is ever given to it: Safari reads one at once
+  // and would open its start page, without the car). The car goes in it twice.
+  if(ios){history.replaceState(null,'',location.pathname+'?k='+key+'#'+key)}
   else history.replaceState(null,'',location.pathname+location.search+'#'+key);
 }
 
@@ -221,6 +222,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 $('homeDone').addEventListener('click',()=>{store.set('homeDone','1');show('s-send')});
 if(standalone) $('homeAgain').style.display='none';
 
+if(!ios){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
 // Android: Chrome's own "install" prompt, one tap
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBox').style.display='block'});
