@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>واجهة كارلينك</title>
+<meta name="theme-color" content="#101214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="كارلينك">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#101214;--card:#1a1d21;--key:#24282d;--line:rgba(255,255,255,.09);--ink:#f3f4f5;--dim:#a3aab2;--acc:#F0613D;--ok:#3fb37f;--bad:#ff8a7a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 104px)}
+h1{font-size:31px;line-height:1.25;margin:0;font-weight:700}
+.stat{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px;margin:4px 0 20px;min-height:24px}
+.dot{width:9px;height:9px;border-radius:50%;background:#6b7178;flex:none}
+.on .dot{background:var(--ok)}.wait .dot{background:#e0a33a;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.35}}
+h2{font-size:17px;font-weight:600;color:var(--dim);margin:26px 2px 10px}
+.card{background:var(--card);border-radius:22px;padding:18px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+.k{background:var(--key);border-radius:16px;min-height:56px;padding:0 16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.k.main{background:var(--acc);color:#fff;min-height:60px;font-size:19px}
+.k:active{filter:brightness(1.18)}
+.k:disabled{opacity:.45}
+.k svg{flex:none}
+.bad{color:var(--bad)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#trip:not([hidden])+#search{margin-top:14px}
+.find{display:flex;align-items:center;background:var(--card);border-radius:18px;padding-inline:16px 6px;gap:10px}
+.find input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:18px;height:60px}
+.find input::placeholder{color:#7d858d}
+.find .k{width:auto;min-height:48px;border-radius:14px;padding:0 18px;background:var(--acc);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips .k{width:auto;min-height:48px;border-radius:24px;padding:0 18px;font-weight:500;background:var(--card)}
+.list{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:22px;overflow:hidden}
+.pl{padding:13px 16px;display:grid;grid-template-columns:22px 1fr auto;gap:3px 12px;align-items:center;width:100%;min-height:60px;background:var(--card)}
+.pl b{font-weight:600;line-height:1.35}.pl small{grid-column:2;color:var(--dim);font-size:14.5px;line-height:1.4}
+.pl i{font-style:normal;color:var(--dim);font-size:15px;white-space:nowrap}
+.pl+.go{display:none;padding:2px 16px 16px;background:var(--card)}
+.pl.sel+.go{display:block}
+.note{color:var(--dim);font-size:15.5px;margin:12px 4px}
+.trip .to{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600;line-height:1.35}
+.trip .min{font-size:76px;font-weight:700;line-height:1.05;margin:14px 0 14px;letter-spacing:-1px}
+.trip .min span{font-size:25px;font-weight:500;color:var(--dim);letter-spacing:0;margin-inline-start:12px}
+.bar{height:8px;border-radius:4px;background:#30343a;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s}
+.ends{display:flex;justify-content:space-between;margin-top:14px;color:var(--dim)}
+.ends b{color:var(--ink);font-size:19px}
+.next{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim)}
+.next b{color:var(--ink);font-weight:600}
+.jam{margin-top:12px;background:#33201b;color:#ffd1c4;border-radius:16px;padding:13px 16px;font-weight:600}
+.shape{display:block;width:100%;background:var(--card);border-radius:20px;padding:9px;border:2px solid transparent;margin-bottom:12px}
+.shape img{display:block;width:100%;aspect-ratio:1792/640;object-fit:cover;object-position:top;border-radius:13px;background:#0b0c0d}
+.shape span{display:flex;justify-content:space-between;align-items:center;padding:9px 6px 3px;font-weight:600}
+.shape.sel{border-color:var(--acc)}
+.shape em{font-style:normal;color:var(--acc);font-size:15px;font-weight:600}
+.cols{display:flex;gap:16px;flex-wrap:wrap}
+.cols button{width:52px;height:52px;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 2px transparent}
+.cols button.sel{box-shadow:0 0 0 3px #fff}
+.seg{display:flex;background:var(--card);border-radius:18px;padding:5px;gap:4px}
+.seg button{flex:1;min-height:50px;border-radius:14px;font-weight:500;text-align:center;font-size:16px}
+.seg button.sel{background:#333940;font-weight:600}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 0 30%}
+.busy{opacity:.55;pointer-events:none}
+nav{position:fixed;inset:auto 0 0 0;background:#15181b;border-top:1px solid var(--line);padding:8px 0 calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:center}
+nav button{flex:0 1 220px;min-height:58px;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:500}
+nav button.sel{color:var(--acc)}
+#toast{position:fixed;inset:auto 18px calc(env(safe-area-inset-bottom) + 92px);max-width:484px;margin:0 auto;background:#2b3036;border-radius:16px;padding:14px 18px;font-weight:500;opacity:0;transform:translateY(12px);transition:.22s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+#toast.up{opacity:1;transform:none}
+.steps{list-style:none;margin:18px 0 0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.steps li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.field{width:100%;background:#0c0e10;color:var(--ink);border:1px solid var(--line);border-radius:14px;height:54px;padding:0 14px;font:inherit;direction:ltr;text-align:left;margin-bottom:10px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+
+<section id="nolink" hidden>
+<h1>اربط جوالك بالسيارة</h1>
+<p class="note" style="margin-inline:0">مرة وحدة بس، وبعدها تفتح على طول.</p>
+<ol class="steps">
+<li>في شاشة السيارة اضغط «ارسل من جوالك» تحت الخريطة</li>
+<li>صور الكود اللي يطلع بكاميرا جوالك وافتح الرابط</li>
+<li>يطلع سؤال في شاشة السيارة، اضغط «اسمح»</li>
+</ol>
+</section>
+
+<section id="main" hidden>
+<h1 id="title">الخريطة</h1>
+<div class="stat wait" id="stat"><span class="dot"></span><span id="statT">نتصل بسيارتك...</span></div>
+
+<div id="gate" class="card" hidden><div id="gateT" style="font-size:20px;font-weight:600;line-height:1.5"></div><p id="gateS" class="note" style="margin:8px 0 0"></p></div>
+
+<!-- map tab -->
+<div id="tabMap">
+<div id="trip" hidden>
+  <div class="card trip">
+    <div class="to"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F0613D" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="to"></span></div>
+    <div class="min" id="min"></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <div class="ends"><span>توصل <b id="eta"></b></span><span>باقي <b id="left"></b></span></div>
+    <div class="next" id="next" hidden></div>
+  </div>
+  <div class="jam" id="jam" hidden></div>
+</div>
+<div id="search">
+  <form class="find" id="findF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a3aab2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="وين رايح؟" autocomplete="off" aria-label="ابحث عن مكان"><button class="k" type="submit">ابحث</button></form>
+  <div class="chips" id="mine"></div>
+  <div id="resBox" hidden><h2 id="resH">النتايج</h2><div class="list" id="res"></div><p class="note" id="resN" hidden></p></div>
+  <div id="recBox" hidden><h2>اخر الاماكن</h2><div class="list" id="rec"></div></div>
+</div>
+<div id="ctl">
+  <h2>خريطة السيارة</h2>
+  <div class="row">
+    <button class="k" type="button" id="zin" aria-label="كبر"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="k" type="button" id="cen" aria-label="رجع الخريطة على السيارة"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="#fff"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    <button class="k" type="button" id="zout" aria-label="صغر"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <button class="k" type="button" id="full" style="margin-top:10px">افتح الخريطة كبيرة</button>
+</div>
+<div id="tripKeys" hidden style="margin-top:14px">
+  <button class="k main" type="button" id="wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>ارسل وقت وصولي واتساب</button>
+  <div class="row" style="margin-top:10px"><button class="k" type="button" id="chg">غير الوجهة</button><button class="k bad" type="button" id="stop">الغ المسار</button></div>
+</div>
+<div id="linkBox">
+  <h2>عندك رابط من قوقل ماب؟</h2>
+  <button class="k" type="button" id="paste">الصق المكان وارسله للسيارة</button>
+  <div id="pasteM" hidden style="margin-top:10px"><input class="field" id="pasteI" placeholder="https://maps.app.goo.gl/..." aria-label="رابط المكان" inputmode="url"><button class="k main" type="button" id="pasteS">ارسل للسيارة</button></div>
+  <p class="note" id="offN" hidden>السيارة طافية؟ عادي، يطلع المكان على الشاشة اول ما تشغلها.</p>
+</div>
+</div>
+
+<!-- look tab -->
+<div id="tabLook" hidden>
+  <div id="shapes"></div>
+  <button class="k" type="button" id="back1" hidden>ارجع للعادي</button>
+  <h2>اللون</h2><div class="cols" id="accent"></div>
+  <h2>سهم الخريطة</h2><div class="seg wrap" id="arrow"></div>
+  <h2>خلفية الشاشة</h2><div class="seg wrap" id="bg"></div>
+  <h2>حجم الخط والايقونات</h2><div class="seg" id="size"></div>
+  <h2>يوتيوب في السيارة</h2>
+  <div class="card">
+    <input class="field" id="yt" placeholder="https://youtu.be/..." aria-label="رابط المقطع" inputmode="url">
+    <div class="row"><button class="k main" type="button" id="ytGo">شغله في السيارة</button><button class="k" type="button" id="ytX" hidden>اقفله</button></div>
+    <p class="note" style="margin:12px 2px 0">انسخ رابط المقطع من يوتيوب والصقه هنا. يشتغل والسيارة واقفة بس.</p>
+  </div>
+</div>
+</section>
+</main>
+
+<nav id="nav" hidden>
+<button type="button" data-tab="map" class="sel"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>الخريطة</button>
+<button type="button" data-tab="look"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M14 5v14M14 12H3"/></svg>الواجهة</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
