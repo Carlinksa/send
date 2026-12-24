@@ -188,9 +188,9 @@ async function sendPlace(t,name){t=link(t);
   if(!t||!isPlace(t)||t.length>1500){toast('هذا مو رابط مكان. من قوقل ماب: «مشاركة» ثم «نسخ»');return false}
   try{const b={t,id:uid(),at:{'.sv':'timestamp'}};if(name)b.n=name.slice(0,40);
     while(busy)await wait(200);busy=true;try{await http(SLOT,'PUT',b);for(let i=0;linked&&i<8;i++){await wait(1000);const n=await http(SLOT);if(!n||n.id!==b.id)break}}finally{busy=false}pump();
-    toast(linked?'وصل للسيارة، يطلع على الشاشة الحين':'انرسل، يطلع اول ما تشغل السيارة');$('pasteI').value='';show('pasteM',false);return true}
+    toast(linked?'وصل للسيارة، يطلع على الشاشة الحين':'انرسل، يطلع اول ما تشغل السيارة');$('pasteI').value='';return true}
   catch(e){toast('ما انرسل، تاكد من النت');return false}}
-$('paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t||!t.trim()){toast('ما فيه شي منسوخ. انسخ المكان من قوقل ماب اول');return}await sendPlace(t)}catch(e){show('pasteM',true);$('pasteI').focus()}});
+$('paste').addEventListener('click',async()=>{try{const t=await navigator.clipboard.readText();if(!t||!t.trim()){toast('ما فيه شي منسوخ. انسخ المكان من قوقل ماب اول');return}await sendPlace(t)}catch(e){toast('اضغط مطولا في الخانة واختر «لصق»');$('pasteI').focus()}});
 $('pasteS').addEventListener('click',()=>sendPlace($('pasteI').value));
 async function tube(t){t=link(t);if(!isTube(t)){toast(REASONS.link);return}if(await cmd({k:'tube',u:t.slice(0,500)})===''){toast('اشتغل في السيارة');$('yt').value=''}}
 $('ytGo').addEventListener('click',async()=>{let t=$('yt').value;if(!t.trim()){try{t=await navigator.clipboard.readText();$('yt').value=link(t)}catch(e){$('yt').focus();return}}tube(t)});
