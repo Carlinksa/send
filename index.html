@@ -100,11 +100,11 @@ summary span{color:var(--dim);font-weight:400}
 </div>
 <button class="main" type="button" id="pasteSend">الصق وارسل</button>
 <p class="hint">اذا طلع لك زر صغير مكتوب «لصق» او <span class="en" style="font-weight:500">Paste</span> اضغط عليه</p>
-<div id="manual" style="display:none;margin-top:16px" class="card">
-<div class="point"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd2c5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>اضغط مطولا هنا واختر «لصق»</div>
+<div id="manual" style="margin-top:16px" class="card">
+<div class="point" id="manualT">ما ضبط معك؟ الصق الرابط هنا</div>
 <textarea id="link" placeholder="https://maps.app.goo.gl/..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="رابط الموقع"></textarea>
 <div class="gap"></div>
-<button class="main" type="button" id="send">ارسل للسيارة</button>
+<button type="button" id="send">ارسل للسيارة</button>
 </div>
 <details id="nameBox">
 <summary>تبي تسميه؟ <span>(مثل: المزرعة)</span></summary>
@@ -278,11 +278,12 @@ async function send(t,name){
     // Firebase (Google's servers): this car's own slot, /m/<key>; the car reads it, opens the place and clears it
     const r=await fetch(DB+'/m/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    $('link').value='';$('name').value='';$('nameBox').open=false;$('manual').style.display='none';
+    $('link').value='';$('name').value='';$('link').dispatchEvent(new Event('input'));$('nameBox').open=false;$('manualT').textContent=ASK;
     show('s-done');return true;
   }catch(e){say('ما انرسل، تاكد من النت وجرب مرة ثانية','bad');return false}
 }
-function manual(){$('manual').style.display='block';$('link').focus()}
+const ASK=$('manualT').textContent;
+function manual(){$('manualT').textContent='اضغط مطولا في الخانة واختر «لصق»';$('link').focus()}
 
 $('pasteSend').addEventListener('click',async()=>{
   const b=$('pasteSend');b.disabled=true;
@@ -294,6 +295,7 @@ $('pasteSend').addEventListener('click',async()=>{
   }catch(e){manual()}
   finally{b.disabled=false}
 });
+$('link').addEventListener('input',()=>{const on=!!$('link').value.trim();$('send').classList.toggle('main',on);$('pasteSend').classList.toggle('main',!on)});
 $('link').addEventListener('paste',()=>setTimeout(()=>{$('link').value=pick($('link').value);say('','')},0));
 $('send').addEventListener('click',async()=>{const b=$('send');b.disabled=true;await send($('link').value,$('name').value);b.disabled=false});
 $('shareSend').addEventListener('click',async()=>{const b=$('shareSend');b.disabled=true;if(await send(shared,$('shareN').value))history.replaceState(null,'',location.pathname+'#'+key);b.disabled=false});
